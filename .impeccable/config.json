@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "pitches website/fairway-finish/index.html"
+        ],
+        "createdAt": "2026-12-15T07:44:12.534Z",
+        "reason": "user confirmed: user explicitly asked to add a bold auto-scrolling slider strip to the trust bar"
+      }
+    ]
+  }
+}
