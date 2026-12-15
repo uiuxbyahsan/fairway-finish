@@ -30,7 +30,7 @@
   .btn{display:inline-flex;align-items:center;gap:.5em;font-family:"Space Grotesk";font-weight:600;font-size:.92rem;letter-spacing:.01em;padding:.95em 1.7em;border-radius:8px;cursor:pointer;border:1px solid transparent;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s}
   .btn-lime{background:var(--lime);color:var(--limeink);box-shadow:0 12px 26px -16px rgba(0,0,0,.7)}
   .btn-lime:hover{transform:translateY(-3px);background:var(--lime-d)}
-  .btn-ghost{background:rgba(255,255,255,.04);color:var(--fog);border-color:var(--line)}
+  .btn-ghost{background:rgba(255,255,255,.1);color:var(--fog);border-color:transparent}
   .btn-ghost:hover{background:rgba(255,255,255,.09);transform:translateY(-3px)}
 
   .brand{display:flex;align-items:center;gap:.55rem}
@@ -92,11 +92,14 @@
     .fv-main::after{display:none}
   }
 
-  .strip{background:var(--navy2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .strip .wrap{display:flex;justify-content:center;gap:2.6rem;flex-wrap:wrap;padding:1.2rem 0}
-  .strip .si{display:flex;align-items:center;gap:.6rem;font-size:.86rem;color:var(--muted)}
-  .strip .si b{color:var(--fog);font-family:"Space Grotesk";font-weight:600}
-  .strip .si svg{color:var(--lime)}
+  .strip{background:var(--lime);overflow:hidden;position:relative}
+  .strip-track{display:flex;align-items:center;width:max-content;animation:marquee 26s linear infinite}
+  .strip .si{display:flex;align-items:center;gap:.6rem;padding:.95rem 1.7rem;font-family:"Space Grotesk";font-weight:700;font-size:1.02rem;letter-spacing:.02em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+  .strip .si svg{color:var(--navy)}
+  .strip .sep{width:9px;height:9px;transform:rotate(45deg);background:var(--navy);opacity:.55;flex:none}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .strip:hover .strip-track{animation-play-state:paused}
+  @media (prefers-reduced-motion:reduce){.strip-track{animation:none;flex-wrap:wrap;justify-content:center;width:100%}}
 
   section{padding:clamp(70px,9vw,118px) 0}
   .sec-head{max-width:640px;margin-bottom:2.8rem}
@@ -135,11 +138,17 @@
   .block-copy li svg{color:var(--lime);flex:none;margin-top:3px}
 
   /* gallery */
-  .gal{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
-  @media(max-width:720px){.gal{grid-template-columns:1fr 1fr}}
-  .gal figure{border-radius:var(--rad);overflow:hidden;aspect-ratio:1;background:var(--card);border:1px solid var(--line)}
+  .gal{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:1fr;gap:1rem;grid-template-areas:"f f a b" "f f c c"}
+  @media(max-width:720px){.gal{grid-template-columns:1fr 1fr;grid-template-areas:"f f" "a b" "c c"}}
+  .gal figure{position:relative;margin:0;border-radius:var(--rad);overflow:hidden;background:var(--card);border:1px solid var(--line);min-height:185px}
+  .gal figure:nth-child(1){grid-area:f}
+  .gal figure:nth-child(2){grid-area:a}
+  .gal figure:nth-child(3){grid-area:b}
+  .gal figure:nth-child(4){grid-area:c}
   .gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
   .gal figure:hover img{transform:scale(1.07)}
+  .gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:1.3rem 1.1rem .9rem;background:linear-gradient(0deg,rgba(10,15,44,.88),transparent);color:var(--fog);font-family:"Space Grotesk";font-weight:600;font-size:.88rem;opacity:0;transform:translateY(8px);transition:all .3s}
+  .gal figure:hover figcaption{opacity:1;transform:none}
 
   /* contact */
   .book-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.6rem;align-items:start}
@@ -230,9 +239,6 @@
           <a href="#block" class="btn btn-lime">Build a block booking →</a>
           <a href="#services" class="btn btn-ghost">Our services</a>
         </div>
-        <div class="hero-tags an" style="animation-delay:.52s">
-          <span>Corporate</span><span>Fleet</span><span>Mobile</span><span>Golf</span>
-        </div>
       </div>
       <div class="hero-visual an" style="animation-delay:.34s">
         <div class="fv">
@@ -245,11 +251,20 @@
     </div>
   </section>
 
-  <div class="strip">
-    <div class="wrap">
-      <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 6L9 17l-5-5"/></svg> <b>100%</b> recommended</div>
-      <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg> North East England</div>
-      <div class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12s3-7 9-7 9 7 9 7-3 7-9 7-9-7-9-7z"/><circle cx="12" cy="12" r="2.5"/></svg> Fully mobile</div>
+  <div class="strip" aria-label="100% recommended · North East England · Fully mobile">
+    <div class="strip-track" aria-hidden="true">
+      <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 100% Recommended</span><span class="sep"></span>
+      <span class="si">North East England</span><span class="sep"></span>
+      <span class="si">Fully Mobile</span><span class="sep"></span>
+      <span class="si">Corporate</span><span class="sep"></span>
+      <span class="si">Fleet &amp; Dealer Prep</span><span class="sep"></span>
+      <span class="si">Golf Venues</span><span class="sep"></span>
+      <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M20 6L9 17l-5-5"/></svg> 100% Recommended</span><span class="sep"></span>
+      <span class="si">North East England</span><span class="sep"></span>
+      <span class="si">Fully Mobile</span><span class="sep"></span>
+      <span class="si">Corporate</span><span class="sep"></span>
+      <span class="si">Fleet &amp; Dealer Prep</span><span class="sep"></span>
+      <span class="si">Golf Venues</span><span class="sep"></span>
     </div>
   </div>
 
@@ -335,9 +350,10 @@
         <h2>Presentation, every detail.</h2>
       </div>
       <div class="gal">
-        <figure class="reveal"><img src="assets/w2.jpg" alt="Alloy wheel being deep cleaned" loading="lazy"></figure>
-        <figure class="reveal"><img src="assets/w3.jpg" alt="Detailed car interior" loading="lazy"></figure>
-        <figure class="reveal"><img src="assets/w4.jpg" alt="Fairway Finish mobile valeting van on site" loading="lazy"></figure>
+        <figure class="reveal"><img src="assets/hero.jpg" alt="Car detailed to a showroom finish by Fairway Finish" loading="lazy"><figcaption>Exterior detail &amp; protection</figcaption></figure>
+        <figure class="reveal"><img src="assets/w2.jpg" alt="Alloy wheel being deep cleaned" loading="lazy"><figcaption>Alloy deep clean</figcaption></figure>
+        <figure class="reveal"><img src="assets/w3.jpg" alt="Detailed car interior" loading="lazy"><figcaption>Interior detail</figcaption></figure>
+        <figure class="reveal"><img src="assets/w4.jpg" alt="Fairway Finish mobile valeting van on site" loading="lazy"><figcaption>Fleet &amp; on-site valeting</figcaption></figure>
       </div>
     </div>
   </section>
