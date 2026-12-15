@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" role="img" aria-label="Fairway Finish">
+  <!-- checkered flag -->
+  <polygon points="18,34 35,34 30,51 13,51" fill="#ffffff"/>
+  <polygon points="15,53 32,53 27,70 10,70" fill="#c6f24e"/>
+  <polygon points="33,53 50,53 45,70 28,70" fill="#ffffff"/>
+  <polygon points="12,72 29,72 24,89 7,89" fill="#ffffff"/>
+  <polygon points="30,72 47,72 42,89 25,89" fill="#c6f24e"/>
+  <!-- bold italic F -->
+  <polygon points="52,100 74,100 88,34 66,34" fill="#ffffff"/>
+  <polygon points="66,34 120,34 116,52 62,52" fill="#ffffff"/>
+  <polygon points="62,60 104,60 100,76 58,76" fill="#ffffff"/>
+</svg>
